@@ -164,12 +164,24 @@ nav a,
 }
 .theme-picker button {
   position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
   border: 0;
   background: transparent;
-  padding: 8px 5px;
-  font: 12px var(--mono);
+  padding: 0;
   color: var(--subtle);
   cursor: pointer;
+}
+.theme-picker svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .theme-picker button[aria-pressed="true"] {
   color: var(--ink);
@@ -178,7 +190,7 @@ nav a,
   content: "";
   position: absolute;
   bottom: 3px;
-  inset-inline: 5px;
+  inset-inline: 11px;
   height: 2px;
   background: var(--blue);
 }
