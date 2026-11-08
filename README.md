@@ -8,7 +8,7 @@ From the project root, run `python3 -m http.server 4173 --bind 127.0.0.1 --direc
 
 ## Update
 
-Edit `public/index.html` for the biography, projects, career entries, talks, and links. To add a project, copy one article in the section with the ID `work`. The neural lab and artwork are in `public/portfolio.js`. Styles are in `public/styles.css`.
+Edit `public/index.html` for the biography, projects, career entries, talks, and links. To add a project, copy one article in the section with the ID `work`. The publications carousel and canvas artwork are in `public/portfolio.js`. The cover illustration is in `public/assets/mlp.svg`. Styles are in `public/styles.css`.
 
 Vercel serves the `public` directory. Deploy from the linked project root with `npx vercel --prod --scope ubira`.
 
