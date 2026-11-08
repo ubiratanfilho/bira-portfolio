@@ -146,35 +146,26 @@ nav a,
   font-size: 14px;
   font-weight: 600;
 }
-.nav-actions,
-.theme-picker {
+.nav-actions {
   display: flex;
   align-items: center;
+  gap: clamp(10px, 1.4vw, 20px);
 }
-.nav-actions {
-  gap: clamp(12px, 2vw, 28px);
-}
-.theme-picker {
-  gap: 2px;
-  padding-left: 10px;
-  border-left: 1px solid var(--line);
-}
-.theme-picker[hidden] {
-  display: none;
-}
-.theme-picker button {
-  position: relative;
+.theme-toggle {
   display: grid;
   place-items: center;
-  width: 40px;
+  width: 44px;
   height: 44px;
   border: 0;
-  background: transparent;
   padding: 0;
-  color: var(--subtle);
+  background: transparent;
+  color: var(--muted);
   cursor: pointer;
 }
-.theme-picker svg {
+.theme-toggle:hover {
+  color: var(--blue);
+}
+.theme-toggle svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -183,16 +174,10 @@ nav a,
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.theme-picker button[aria-pressed="true"] {
-  color: var(--ink);
-}
-.theme-picker button[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  bottom: 3px;
-  inset-inline: 11px;
-  height: 2px;
-  background: var(--blue);
+.theme-toggle[hidden],
+.theme-toggle[value="dark"] .sun,
+.theme-toggle[value="light"] .moon {
+  display: none;
 }
 nav a {
   padding: 8px 0;

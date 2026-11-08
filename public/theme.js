@@ -3,37 +3,39 @@
   const key = "portfolio-theme";
   const system = matchMedia("(prefers-color-scheme: dark)");
   const chromeColor = document.querySelector('meta[name="theme-color"]');
+  let toggle;
   let preference;
   try {
     preference = localStorage.getItem(key);
   } catch {
     // Storage may be disabled by the browser's privacy settings.
   }
-  const buttons = () => document.querySelectorAll(".theme-picker button");
+
   function applyTheme() {
     const theme = preference || (system.matches ? "dark" : "light");
     document.documentElement.dataset.theme = theme;
     chromeColor.content = theme === "dark" ? "#101923" : "#fbfdff";
-    for (const button of buttons()) {
-      button.setAttribute("aria-pressed", String(button.value === theme));
+    if (toggle) {
+      toggle.value = theme === "dark" ? "light" : "dark";
+      toggle.title = `Switch to ${toggle.value} mode`;
+      toggle.setAttribute("aria-label", toggle.title);
     }
   }
 
   applyTheme();
-  system.addEventListener("change", applyTheme);
   document.addEventListener("DOMContentLoaded", () => {
-    for (const button of buttons()) {
-      button.addEventListener("click", () => {
-        preference = button.value;
-        applyTheme();
-        try {
-          localStorage.setItem(key, preference);
-        } catch {
-          // The selection still applies to this page when storage is disabled.
-        }
-      });
-    }
+    toggle = document.querySelector(".theme-toggle");
     applyTheme();
-    document.querySelector(".theme-picker").hidden = false;
+    toggle.hidden = false;
+    system.addEventListener("change", applyTheme);
+    toggle.addEventListener("click", () => {
+      preference = toggle.value;
+      applyTheme();
+      try {
+        localStorage.setItem(key, preference);
+      } catch {
+        // The selection still applies to this page when storage is disabled.
+      }
+    });
   });
 })();
