@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fbfcff" />
+    <meta name="theme-color" content="#fbfdff" />
     <title>Ubiratan da Motta — Machine Learning Engineer</title>
     <meta
       name="description"
@@ -39,6 +39,7 @@
       type="font/woff2"
       crossorigin
     />
+    <script src="/theme.js"></script>
     <link rel="stylesheet" href="/styles.css" />
     <script defer src="/portfolio.js"></script>
   </head>
@@ -52,9 +53,24 @@
           <a href="#work">open-source work</a>
           <a href="#publications">publications</a>
         </nav>
-        <a class="nav-contact" href="#contact"
-          >get in touch <span aria-hidden="true">↗</span></a
-        >
+        <div class="nav-actions">
+          <a class="nav-contact" href="#contact"
+            >get in touch <span aria-hidden="true">↗</span></a
+          >
+          <div
+            class="theme-picker"
+            role="group"
+            aria-label="Color theme"
+            hidden
+          >
+            <button type="button" value="light" aria-pressed="false">
+              light
+            </button>
+            <button type="button" value="dark" aria-pressed="false">
+              dark
+            </button>
+          </div>
+        </div>
       </div>
     </header>
     <main id="main">

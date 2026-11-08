@@ -17,6 +17,7 @@
 }
 
 :root {
+  color-scheme: light;
   --ink: #21364c;
   --blue: #4b779f;
   --blue-dark: #355f84;
@@ -26,6 +27,16 @@
   --paper: #fbfdff;
   --mono: "IBM Plex Mono", monospace;
   --serif: "Instrument Serif", Georgia, serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101923;
+  --ink: #e4edf6;
+  --muted: #bacbd9;
+  --subtle: #9cb0c3;
+  --blue: #a0c9eb;
+  --blue-dark: #b3d9f6;
+  --line: #334556;
 }
 * {
   box-sizing: border-box;
@@ -134,6 +145,42 @@ nav a,
 .text-link {
   font-size: 14px;
   font-weight: 600;
+}
+.nav-actions,
+.theme-picker {
+  display: flex;
+  align-items: center;
+}
+.nav-actions {
+  gap: clamp(12px, 2vw, 28px);
+}
+.theme-picker {
+  gap: 2px;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+.theme-picker[hidden] {
+  display: none;
+}
+.theme-picker button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 8px 5px;
+  font: 12px var(--mono);
+  color: var(--subtle);
+  cursor: pointer;
+}
+.theme-picker button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.theme-picker button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  inset-inline: 5px;
+  height: 2px;
+  background: var(--blue);
 }
 nav a {
   padding: 8px 0;
@@ -659,6 +706,59 @@ footer {
   gap: 18px;
   color: var(--subtle);
   font: 11px var(--mono);
+}
+
+/* The project illustrations and organization logos retain their own palettes. */
+:root[data-theme="dark"] nav a {
+  color: var(--muted);
+}
+:root[data-theme="dark"] nav a:hover {
+  color: var(--blue);
+}
+:root[data-theme="dark"] .career,
+:root[data-theme="dark"] .publications {
+  background: #162330;
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .career-list,
+:root[data-theme="dark"] details,
+:root[data-theme="dark"] .colophon,
+:root[data-theme="dark"] .contact-links a {
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .publication,
+:root[data-theme="dark"] .carousel-controls button {
+  background: #1c2b39;
+  border-color: #486175;
+}
+:root[data-theme="dark"] .carousel-controls button {
+  color: var(--blue);
+}
+:root[data-theme="dark"] .carousel-controls button[aria-disabled="true"] {
+  background: transparent;
+  color: #91a3b5;
+  border-color: var(--line);
+}
+:root[data-theme="dark"]
+  .carousel-controls
+  button[aria-disabled="false"]:hover {
+  background: #2d4254;
+}
+:root[data-theme="dark"] .publication-track {
+  scrollbar-color: #586f82 transparent;
+}
+:root[data-theme="dark"] footer {
+  background: #1b2b3b;
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .live-dot {
+  background: #82c4b5;
+  box-shadow: 0 0 0 2px #2c4949;
+}
+:root[data-theme="dark"] .skip,
+:root[data-theme="dark"] ::selection {
+  background: var(--blue);
+  color: var(--paper);
 }
 
 @media (max-width: 950px) {
