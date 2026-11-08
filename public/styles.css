@@ -140,24 +140,19 @@ nav a {
   color: #3a455a;
 }
 nav a:hover,
+.nav-contact:hover,
 .text-link:hover,
 .colophon a:hover {
   color: var(--blue);
 }
 .nav-contact {
-  gap: 17px;
-  border-radius: 30px;
-  padding: 8px 17px;
-  border: 1px solid #aebbd0;
+  gap: 9px;
+  padding-block: 8px;
 }
 .nav-contact span,
 .text-link span {
   font-size: 18px;
   line-height: 1;
-}
-.nav-contact:hover {
-  color: var(--blue);
-  border-color: var(--blue);
 }
 
 .hero {
@@ -198,9 +193,6 @@ h1 {
   font-weight: 360;
   letter-spacing: -0.085em;
   margin: 12px 0 5px;
-}
-.career-title span {
-  color: #80a9cb;
 }
 .tagline {
   font:
@@ -716,9 +708,7 @@ footer {
     font-size: 16px;
   }
   .nav-contact {
-    padding: 6px 13px;
     font-size: 12px;
-    gap: 9px;
   }
   nav {
     order: 1;
