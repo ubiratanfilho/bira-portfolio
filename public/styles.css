@@ -416,18 +416,38 @@ article .link,
 
 .feature {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(46%, 490px);
-  align-items: center;
-  column-gap: 7%;
+  grid-template-columns: minmax(0, 1fr) 51%;
+  column-gap: 6.5%;
+}
+.feature > :first-child {
+  align-self: end;
+}
+.ducker-preview {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+.ducker-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.feature h3 {
+  font-size: clamp(36px, 4vw, 52px);
 }
 .feature h3,
 .pair h3,
 .publication h3 {
   margin-top: 12px;
 }
+.shots {
+  display: grid;
+  grid-template-columns: 37% minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+}
 .shot-summary {
-  margin-top: 18px;
-  min-height: 5.55em;
   font-size: 15px;
   color: var(--copy);
   text-wrap: pretty;
@@ -442,10 +462,11 @@ article .link,
   line-height: 1.25;
 }
 .shot-summary strong span {
+  display: block;
   font: 14px var(--mono);
   color: var(--accent);
   letter-spacing: 0;
-  margin-left: 8px;
+  margin-block: 6px 12px;
 }
 .shot-map {
   border-radius: 12px;
@@ -456,7 +477,7 @@ article .link,
   align-items: center;
   justify-content: space-between;
   padding: 5% 5% 2%;
-  font-size: clamp(19px, 1.8vw, 25px);
+  font-size: 19px;
   letter-spacing: -0.04em;
   line-height: 1.25;
   color: white;
@@ -464,14 +485,15 @@ article .link,
 .shot-map time {
   display: block;
   margin-top: 4px;
-  font: clamp(10px, 0.92vw, 12px) var(--mono);
+  font: 10px var(--mono);
   letter-spacing: 0;
   color: #c6d9ff;
 }
 .shot-key {
   display: flex;
-  gap: 14px;
-  font-size: 13px;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
   letter-spacing: 0;
 }
 .shot-key span {
@@ -500,8 +522,8 @@ article .link,
 .court {
   stroke: #8caeec;
 }
-.feature:has([aria-controls="twos"][aria-pressed="true"]) .three-pointers,
-.feature:has([aria-controls="threes"][aria-pressed="true"]) .two-pointers {
+#hotshot:has([aria-controls="twos"][aria-pressed="true"]) .three-pointers,
+#hotshot:has([aria-controls="threes"][aria-pressed="true"]) .two-pointers {
   display: none;
 }
 .examples {
@@ -540,17 +562,16 @@ figcaption {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 6.5%;
-  margin-top: clamp(54px, 6vw, 88px);
+  margin-top: clamp(42px, 4.2vw, 66px);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(42px, 4.2vw, 66px);
 }
 .pair article {
   display: grid;
   grid-template-rows: subgrid;
-  grid-row: span 5;
+  grid-row: span 6;
   row-gap: 0;
-}
-.example-block {
-  display: grid;
-  grid-template-rows: auto 1fr;
+  align-items: start;
 }
 .example-content {
   margin-top: 18px;
@@ -562,6 +583,7 @@ figcaption {
   background: var(--tint);
   padding: clamp(16px, 2.25vw, 28px);
   border-radius: 12px;
+  min-height: 10rem;
 }
 .ducker-mark {
   position: absolute;
@@ -587,10 +609,6 @@ figcaption {
   padding: 6px;
   margin-bottom: 12px;
 }
-.forecasts figcaption {
-  min-height: 3.1em;
-}
-
 .zoom {
   display: block;
   width: 100%;
@@ -614,7 +632,17 @@ figcaption {
 .zoom:hover span {
   color: var(--accent);
 }
-.chart {
+.ducker-preview span {
+  top: 12px;
+  right: 12px;
+  background: #182433;
+  border-color: #48576a;
+  color: white;
+}
+.ducker-preview:hover span {
+  color: #9bbaef;
+}
+.preview {
   width: min(1355px, 95%);
   max-width: none;
   border: 0;
@@ -623,18 +651,21 @@ figcaption {
   background: var(--paper);
   color: var(--ink);
 }
-.chart::backdrop {
+.preview.screenshot {
+  width: min(816px, 95%);
+}
+.preview::backdrop {
   background: #071126bd;
 }
-.chart .section-head {
+.preview .section-head {
   margin: 0;
   min-height: 64px;
   flex-wrap: nowrap;
 }
-.chart h3 {
+.preview h3 {
   font-size: clamp(18px, 3.1vw, 26px);
 }
-.chart button {
+.preview button {
   display: grid;
   place-items: center;
   width: 44px;
@@ -645,10 +676,18 @@ figcaption {
   overflow: auto;
   overscroll-behavior: contain;
   background: white;
-  max-height: 65vh;
+  max-height: min(65vh, 100dvh - 124px);
 }
 .pan img {
   max-width: none;
+}
+.screenshot .pan {
+  max-height: calc(100dvh - 124px);
+}
+.screenshot .pan img {
+  width: 100%;
+  min-width: 680px;
+  height: auto;
 }
 
 .carousel-controls {
@@ -771,16 +810,19 @@ figcaption {
   .feature {
     column-gap: 5%;
   }
-  .shot-key {
-    flex-direction: column;
-    gap: 3px;
-    font-size: 12px;
-  }
   .pair {
-    column-gap: 5%;
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .pair article {
+    display: block;
+    grid-row: auto;
+  }
+  .shots {
+    grid-template-columns: 1fr min(52%, 360px);
   }
   .forecasts figcaption {
-    min-height: 4.65em;
+    min-height: 3.1em;
   }
   .publication {
     gap: 5%;
@@ -880,18 +922,26 @@ figcaption {
     font-size: 26px;
   }
   .feature {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    display: block;
   }
-  .feature > div {
-    display: contents;
+  .ducker-preview {
+    margin-top: 22px;
   }
-  .feature .examples {
+  .examples {
     gap: clamp(12px, 5vw, 24px);
   }
-  .feature .examples button {
+  .examples button {
     font-size: 15px;
+  }
+  .shots {
+    display: block;
+  }
+  .shot-summary {
+    min-height: 5.55em;
+  }
+  .shot-summary strong span {
+    display: inline;
+    margin-left: 8px;
   }
   .shot-map {
     width: min(100%, 490px);
@@ -899,26 +949,10 @@ figcaption {
     border-radius: 10px;
   }
   .feature-links {
-    order: 1;
     gap: 0 16px;
   }
   .feature-links .link {
     font-size: 14px;
-  }
-  .pair {
-    grid-template-columns: 1fr;
-    gap: 42px;
-    margin-top: 40px;
-  }
-  .pair article {
-    display: block;
-    grid-row: auto;
-  }
-  .forecasts figcaption {
-    min-height: 0;
-  }
-  .tutor {
-    min-height: 10rem;
   }
   .ducker-mark {
     top: 10px;

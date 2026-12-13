@@ -89,19 +89,18 @@ for (const group of document.querySelectorAll(".examples")) {
   }
 }
 
-const chart = document.querySelector(".chart");
-const pan = chart.querySelector(".pan");
+const preview = document.querySelector(".preview");
+const pan = preview.querySelector(".pan");
 for (const zoom of document.querySelectorAll(".zoom")) {
   zoom.addEventListener("click", () => {
-    const id = zoom.closest("figure").id;
-    const model = document
-      .querySelector('[aria-controls="' + id + '"]')
-      .textContent.trim();
-    chart.querySelector("h3").textContent = "BBAS3 · " + model;
+    const screenshot = zoom.classList.contains("ducker-preview");
+    preview.classList.toggle("screenshot", screenshot);
+    preview.querySelector("h3").textContent = zoom.dataset.title;
     pan.replaceChildren(zoom.querySelector("img").cloneNode());
-    chart.showModal();
+    preview.showModal();
     // The test window is at the right edge of each notebook plot.
-    pan.scrollLeft = pan.scrollWidth;
+    pan.scrollLeft = screenshot ? 0 : pan.scrollWidth;
+    pan.scrollTop = 0;
   });
 }
 

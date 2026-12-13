@@ -40,8 +40,8 @@
       crossorigin
     />
     <script src="theme.js"></script>
-    <link rel="stylesheet" href="styles.css" />
-    <script defer src="portfolio.js"></script>
+    <link rel="stylesheet" href="styles.css?v=c5d8f259" />
+    <script defer src="portfolio.js?v=114c8741"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -348,8 +348,181 @@
             <svg class="icon" aria-hidden="true"><use href="#out" /></svg
           ></a>
         </div>
-        <article class="feature" id="hotshot" aria-labelledby="hotshot-title">
+        <article class="feature" id="ducker" aria-labelledby="ducker-title">
           <div>
+            <p class="mono">retrieval-augmented generation</p>
+            <h3 id="ducker-title">ducker</h3>
+            <p>
+              For our thesis, we built a financial education tutor that tailors
+              lessons to each student’s goals. Ducker uses the conversation to
+              turn a follow-up into a standalone question, then searches course
+              materials with FAISS.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="zoom ducker-preview"
+            aria-haspopup="dialog"
+            aria-label="Enlarge Ducker screenshot"
+            data-title="Ducker · welcome screen"
+          >
+            <img
+              width="780"
+              height="656"
+              loading="lazy"
+              src="assets/ducker-preview.webp"
+              alt="Ducker AI’s welcome screen in Portuguese asks for the student’s name, financial goal and investor profile."
+            />
+            <span
+              ><svg class="icon" aria-hidden="true"><use href="#expand" /></svg
+            ></span>
+          </button>
+          <div>
+            <div
+              class="examples"
+              role="group"
+              aria-label="Illustrative Ducker conversation"
+            >
+              <button
+                type="button"
+                aria-pressed="true"
+                aria-controls="follow-up"
+              >
+                follow-up
+              </button>
+              <button
+                type="button"
+                aria-pressed="false"
+                aria-controls="rewritten"
+              >
+                search query
+              </button>
+            </div>
+            <div
+              class="example-content tutor"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <img
+                class="ducker-mark"
+                src="assets/ducker.webp"
+                alt=""
+                width="40"
+                height="40"
+                loading="lazy"
+              />
+              <div id="follow-up">
+                <p class="mono">example conversation</p>
+                <p>“How do savings accounts work?”</p>
+                <p>“What about inflation?”</p>
+              </div>
+              <div id="rewritten" hidden>
+                <p class="mono">example rewrite</p>
+                <p>
+                  “How does inflation affect the purchasing power of money in a
+                  savings account?”
+                </p>
+              </div>
+            </div>
+            <div class="feature-links">
+              <a
+                class="link"
+                href="https://github.com/ubiratanfilho/ducker_financial_peer/blob/main/chatbot/tutor.py#L55-L74"
+                >retrieval code
+                <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+              ></a>
+              <a
+                class="link muted"
+                href="https://github.com/ubiratanfilho/ducker_financial_peer"
+                >repository
+                <svg class="icon" aria-hidden="true"><use href="#out" /></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+        <div class="pair">
+          <article aria-labelledby="b3-title">
+            <p class="mono">time series</p>
+            <h3 id="b3-title">forecasting b3</h3>
+            <p>
+              We held out the last 20% of Banco do Brasil’s price history in our
+              dataset. Both models trained on the same earlier prices. Compare
+              the forecasts in green with the actual prices in orange.
+            </p>
+            <div
+              class="examples"
+              role="group"
+              aria-label="Compare saved BBAS3 forecasts"
+            >
+              <button type="button" aria-pressed="true" aria-controls="arima">
+                AutoARIMA
+              </button>
+              <button type="button" aria-pressed="false" aria-controls="xgb">
+                XGBoost
+              </button>
+            </div>
+            <div
+              class="example-content forecasts"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <figure id="arima">
+                <button
+                  type="button"
+                  class="zoom"
+                  aria-haspopup="dialog"
+                  aria-label="View full-size AutoARIMA chart"
+                  data-title="BBAS3 · AutoARIMA"
+                >
+                  <img
+                    width="1307"
+                    height="352"
+                    loading="lazy"
+                    src="assets/auto-arima.png"
+                    alt="AutoARIMA projects a steady rise while the actual BBAS3 price falls, then rises sharply."
+                  /><span
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#expand" /></svg
+                  ></span>
+                </button>
+                <figcaption>
+                  AutoARIMA projects a gradual rise. It misses both the initial
+                  drop and the rebound.
+                </figcaption>
+              </figure>
+              <figure id="xgb" hidden>
+                <button
+                  type="button"
+                  class="zoom"
+                  aria-haspopup="dialog"
+                  aria-label="View full-size XGBoost chart"
+                  data-title="BBAS3 · XGBoost"
+                >
+                  <img
+                    width="1307"
+                    height="352"
+                    loading="lazy"
+                    src="assets/xgboost.png"
+                    alt="The recursive XGBoost forecast is nearly flat while the actual price changes sharply."
+                  /><span
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#expand" /></svg
+                  ></span>
+                </button>
+                <figcaption>
+                  XGBoost feeds each forecast into the next step. In this run
+                  its predictions quickly flatten out.
+                </figcaption>
+              </figure>
+            </div>
+            <a
+              class="link"
+              href="https://github.com/ubiratanfilho/stocks_forecasting/blob/main/src/models.ipynb"
+              >see the forecasting notebook
+              <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </article>
+          <article id="hotshot" aria-labelledby="hotshot-title">
             <p class="mono">sports analytics</p>
             <h3 id="hotshot-title">hotshot nba</h3>
             <p>
@@ -376,20 +549,132 @@
                 3-pointers
               </button>
             </div>
-            <div class="shot-summary" aria-live="polite" aria-atomic="true">
-              <div id="all-shots">
-                <strong>21 of 29 <span>72.4%</span></strong>
-                Lillard scored 51 points from the field and nine on free throws.
+            <div class="example-content shots">
+              <div class="shot-summary" aria-live="polite" aria-atomic="true">
+                <div id="all-shots">
+                  <strong>21 of 29 <span>72.4%</span></strong>
+                  Lillard scored 51 points from the field and nine on free
+                  throws.
+                </div>
+                <div id="twos" hidden>
+                  <strong>12 of 14 <span>85.7%</span></strong>
+                  He went 9 for 10 at the rim and 3 for 4 on his other
+                  two-pointers.
+                </div>
+                <div id="threes" hidden>
+                  <strong>9 of 15 <span>60%</span></strong>
+                  He made four of seven attempts from 30 feet or farther.
+                </div>
               </div>
-              <div id="twos" hidden>
-                <strong>12 of 14 <span>85.7%</span></strong>
-                He went 9 for 10 at the rim and 3 for 4 on his other
-                two-pointers.
-              </div>
-              <div id="threes" hidden>
-                <strong>9 of 15 <span>60%</span></strong>
-                He made four of seven attempts from 30 feet or farther.
-              </div>
+              <figure class="shot-map">
+                <figcaption>
+                  <span
+                    >Damian Lillard
+                    <time datetime="2023-01-25">por vs uta · jan 25, 2023</time>
+                  </span>
+                  <span class="shot-key"
+                    ><span>made</span><span>missed</span></span
+                  >
+                </figcaption>
+                <svg
+                  viewBox="-272 0 544 450"
+                  role="img"
+                  aria-label="Shot locations on a half court. Circles mark baskets and crosses mark misses."
+                >
+                  <defs>
+                    <circle
+                      id="made"
+                      r="7"
+                      fill="#ffffff"
+                      stroke="#1f4ea8"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      id="missed"
+                      d="M-5 -5 5 5M5 -5 -5 5"
+                      fill="none"
+                      stroke="#ffae77"
+                      stroke-width="4.5"
+                      stroke-linecap="round"
+                    />
+                  </defs>
+                  <g transform="translate(0 376) scale(1 -1)">
+                    <g class="court" fill="none" stroke-width="1.8">
+                      <path d="M-250 384V-52.5H250V384" />
+                      <path
+                        d="M-220 -52.5V89.48A237.5 237.5 0 0 0 220 89.48V-52.5"
+                      />
+                      <path
+                        d="M-80 -52.5V137.5H80V-52.5"
+                        fill="#91baff"
+                        fill-opacity=".1"
+                      />
+                      <path
+                        d="M-60 -52.5V137.5M60 -52.5V137.5M-60 137.5a60 60 0 0 0 120 0"
+                      />
+                      <path
+                        d="M-60 137.5a60 60 0 0 1 120 0"
+                        stroke-dasharray="6 6"
+                      />
+                      <path
+                        d="M-40 -12.5V0a40 40 0 0 0 80 0V-12.5M-30 -12.5H30"
+                      />
+                      <circle r="7.5" />
+                    </g>
+                    <g class="two-pointers">
+                      <g
+                        transform="translate(-156 78) scale(1 -1)"
+                        text-anchor="middle"
+                        fill="white"
+                      >
+                        <path
+                          d="M52 0h18l59 58"
+                          fill="none"
+                          stroke="#bfd5ff"
+                          stroke-width="1.6"
+                        />
+                        <text y="-2" font-size="25" font-weight="600">
+                          9 of 10
+                        </text>
+                        <text y="20" font-size="19" fill="#d5e5ff">
+                          within 2 ft
+                        </text>
+                      </g>
+                      <use href="#made" x="-11" y="6" />
+                      <use href="#made" x="9" y="4" />
+                      <use href="#made" x="53" y="27" />
+                      <use href="#made" x="7" y="5" />
+                      <use href="#made" x="105" y="25" />
+                      <use href="#made" x="-6" y="13" />
+                      <use href="#made" x="6" y="-3" />
+                      <use href="#made" x="1" y="-4" />
+                      <use href="#made" x="5" y="6" />
+                      <use href="#made" x="-199" y="-9" />
+                      <use href="#made" x="15" y="-10" />
+                      <use href="#made" x="-10" y="0" />
+                      <use href="#missed" x="-12" y="6" />
+                      <use href="#missed" x="-69" y="15" />
+                    </g>
+                    <g class="three-pointers">
+                      <use href="#made" x="148" y="251" />
+                      <use href="#made" x="-152" y="229" />
+                      <use href="#made" x="-230" y="87" />
+                      <use href="#made" x="72" y="300" />
+                      <use href="#made" x="-147" y="227" />
+                      <use href="#made" x="114" y="304" />
+                      <use href="#made" x="-121" y="235" />
+                      <use href="#made" x="-6" y="322" />
+                      <use href="#made" x="-152" y="283" />
+                      <use href="#missed" x="137" y="247" />
+                      <use href="#missed" x="165" y="292" />
+                      <use href="#missed" x="-163" y="225" />
+                      <use href="#missed" x="-49" y="349" />
+                      <use href="#missed" x="-188" y="342" />
+                      <use href="#missed" x="-78" y="269" />
+                    </g>
+                  </g>
+                </svg>
+              </figure>
             </div>
             <div class="feature-links">
               <a
@@ -405,255 +690,6 @@
                 <svg class="icon" aria-hidden="true"><use href="#out" /></svg
               ></a>
             </div>
-          </div>
-          <figure class="shot-map">
-            <figcaption>
-              <span
-                >Damian Lillard
-                <time datetime="2023-01-25">por vs uta · jan 25, 2023</time>
-              </span>
-              <span class="shot-key"><span>made</span><span>missed</span></span>
-            </figcaption>
-            <svg
-              viewBox="-272 0 544 450"
-              role="img"
-              aria-label="Shot locations on a half court. Circles mark baskets and crosses mark misses."
-            >
-              <defs>
-                <circle
-                  id="made"
-                  r="7"
-                  fill="#ffffff"
-                  stroke="#1f4ea8"
-                  stroke-width="1.6"
-                />
-                <path
-                  id="missed"
-                  d="M-5 -5 5 5M5 -5 -5 5"
-                  fill="none"
-                  stroke="#ffae77"
-                  stroke-width="4.5"
-                  stroke-linecap="round"
-                />
-              </defs>
-              <g transform="translate(0 376) scale(1 -1)">
-                <g class="court" fill="none" stroke-width="1.8">
-                  <path d="M-250 384V-52.5H250V384" />
-                  <path
-                    d="M-220 -52.5V89.48A237.5 237.5 0 0 0 220 89.48V-52.5"
-                  />
-                  <path
-                    d="M-80 -52.5V137.5H80V-52.5"
-                    fill="#91baff"
-                    fill-opacity=".1"
-                  />
-                  <path
-                    d="M-60 -52.5V137.5M60 -52.5V137.5M-60 137.5a60 60 0 0 0 120 0"
-                  />
-                  <path
-                    d="M-60 137.5a60 60 0 0 1 120 0"
-                    stroke-dasharray="6 6"
-                  />
-                  <path d="M-40 -12.5V0a40 40 0 0 0 80 0V-12.5M-30 -12.5H30" />
-                  <circle r="7.5" />
-                </g>
-                <g class="two-pointers">
-                  <g
-                    transform="translate(-156 78) scale(1 -1)"
-                    text-anchor="middle"
-                    fill="white"
-                  >
-                    <path
-                      d="M52 0h18l59 58"
-                      fill="none"
-                      stroke="#bfd5ff"
-                      stroke-width="1.6"
-                    />
-                    <text y="-2" font-size="25" font-weight="600">9 of 10</text>
-                    <text y="20" font-size="19" fill="#d5e5ff">
-                      within 2 ft
-                    </text>
-                  </g>
-                  <use href="#made" x="-11" y="6" />
-                  <use href="#made" x="9" y="4" />
-                  <use href="#made" x="53" y="27" />
-                  <use href="#made" x="7" y="5" />
-                  <use href="#made" x="105" y="25" />
-                  <use href="#made" x="-6" y="13" />
-                  <use href="#made" x="6" y="-3" />
-                  <use href="#made" x="1" y="-4" />
-                  <use href="#made" x="5" y="6" />
-                  <use href="#made" x="-199" y="-9" />
-                  <use href="#made" x="15" y="-10" />
-                  <use href="#made" x="-10" y="0" />
-                  <use href="#missed" x="-12" y="6" />
-                  <use href="#missed" x="-69" y="15" />
-                </g>
-                <g class="three-pointers">
-                  <use href="#made" x="148" y="251" />
-                  <use href="#made" x="-152" y="229" />
-                  <use href="#made" x="-230" y="87" />
-                  <use href="#made" x="72" y="300" />
-                  <use href="#made" x="-147" y="227" />
-                  <use href="#made" x="114" y="304" />
-                  <use href="#made" x="-121" y="235" />
-                  <use href="#made" x="-6" y="322" />
-                  <use href="#made" x="-152" y="283" />
-                  <use href="#missed" x="137" y="247" />
-                  <use href="#missed" x="165" y="292" />
-                  <use href="#missed" x="-163" y="225" />
-                  <use href="#missed" x="-49" y="349" />
-                  <use href="#missed" x="-188" y="342" />
-                  <use href="#missed" x="-78" y="269" />
-                </g>
-              </g>
-            </svg>
-          </figure>
-        </article>
-        <div class="pair">
-          <article id="ducker">
-            <p class="mono">retrieval-augmented generation</p>
-            <h3>ducker</h3>
-            <p>
-              For our thesis, we built a financial education tutor. Ducker uses
-              the conversation so far to turn a follow-up into a standalone
-              question, then searches course material with FAISS.
-            </p>
-            <div class="example-block">
-              <div
-                class="examples"
-                role="group"
-                aria-label="Illustrative Ducker conversation"
-              >
-                <button
-                  type="button"
-                  aria-pressed="true"
-                  aria-controls="follow-up"
-                >
-                  follow-up
-                </button>
-                <button
-                  type="button"
-                  aria-pressed="false"
-                  aria-controls="rewritten"
-                >
-                  search query
-                </button>
-              </div>
-              <div
-                class="example-content tutor"
-                aria-live="polite"
-                aria-atomic="true"
-              >
-                <img
-                  class="ducker-mark"
-                  src="assets/ducker.webp"
-                  alt=""
-                  width="40"
-                  height="40"
-                  loading="lazy"
-                />
-                <div id="follow-up">
-                  <p class="mono">example conversation</p>
-                  <p>“How do savings accounts work?”</p>
-                  <p>“What about inflation?”</p>
-                </div>
-                <div id="rewritten" hidden>
-                  <p class="mono">example rewrite</p>
-                  <p>
-                    “How does inflation affect the purchasing power of money in
-                    a savings account?”
-                  </p>
-                </div>
-              </div>
-            </div>
-            <a
-              class="link"
-              href="https://github.com/ubiratanfilho/ducker_financial_peer/blob/main/chatbot/tutor.py#L55-L74"
-              >see the retrieval code
-              <svg class="icon" aria-hidden="true"><use href="#out" /></svg
-            ></a>
-          </article>
-          <article>
-            <p class="mono">time series</p>
-            <h3>forecasting b3</h3>
-            <p>
-              We held out the last 20% of Banco do Brasil’s price history in our
-              dataset. Both models trained on the same earlier prices. Compare
-              the forecasts in green with the actual prices in orange.
-            </p>
-            <div class="example-block">
-              <div
-                class="examples"
-                role="group"
-                aria-label="Compare saved BBAS3 forecasts"
-              >
-                <button type="button" aria-pressed="true" aria-controls="arima">
-                  AutoARIMA
-                </button>
-                <button type="button" aria-pressed="false" aria-controls="xgb">
-                  XGBoost
-                </button>
-              </div>
-              <div
-                class="example-content forecasts"
-                aria-live="polite"
-                aria-atomic="true"
-              >
-                <figure id="arima">
-                  <button
-                    type="button"
-                    class="zoom"
-                    aria-haspopup="dialog"
-                    aria-label="View full-size AutoARIMA chart"
-                  >
-                    <img
-                      width="1307"
-                      height="352"
-                      loading="lazy"
-                      src="assets/auto-arima.png"
-                      alt="AutoARIMA projects a steady rise while the actual BBAS3 price falls, then rises sharply."
-                    /><span
-                      ><svg class="icon" aria-hidden="true">
-                        <use href="#expand" /></svg
-                    ></span>
-                  </button>
-                  <figcaption>
-                    AutoARIMA projects a gradual rise. It misses both the
-                    initial drop and the rebound.
-                  </figcaption>
-                </figure>
-                <figure id="xgb" hidden>
-                  <button
-                    type="button"
-                    class="zoom"
-                    aria-haspopup="dialog"
-                    aria-label="View full-size XGBoost chart"
-                  >
-                    <img
-                      width="1307"
-                      height="352"
-                      loading="lazy"
-                      src="assets/xgboost.png"
-                      alt="The recursive XGBoost forecast is nearly flat while the actual price changes sharply."
-                    /><span
-                      ><svg class="icon" aria-hidden="true">
-                        <use href="#expand" /></svg
-                    ></span>
-                  </button>
-                  <figcaption>
-                    XGBoost feeds each forecast into the next step. In this run
-                    its predictions quickly flatten out.
-                  </figcaption>
-                </figure>
-              </div>
-            </div>
-            <a
-              class="link"
-              href="https://github.com/ubiratanfilho/stocks_forecasting/blob/main/src/models.ipynb"
-              >see the forecasting notebook
-              <svg class="icon" aria-hidden="true"><use href="#out" /></svg
-            ></a>
           </article>
         </div>
       </section>
@@ -774,11 +810,11 @@
         </div>
       </section>
     </main>
-    <dialog class="chart" aria-labelledby="chart-title">
+    <dialog class="preview" aria-labelledby="preview-title">
       <div class="section-head">
-        <h3 id="chart-title"></h3>
+        <h3 id="preview-title"></h3>
         <form method="dialog">
-          <button type="submit" aria-label="Close chart" autofocus>
+          <button type="submit" aria-label="Close preview" autofocus>
             <svg class="icon" aria-hidden="true" viewBox="0 0 20 20">
               <path d="M4 4l12 12M4 16 16 4" />
             </svg>
@@ -789,7 +825,7 @@
         class="pan"
         tabindex="0"
         role="region"
-        aria-label="Full-size chart"
+        aria-label="Full-size preview"
       ></div>
     </dialog>
     <footer class="wrap" id="contact">
