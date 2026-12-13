@@ -40,8 +40,8 @@
       crossorigin
     />
     <script src="theme.js"></script>
-    <link rel="stylesheet" href="styles.css?v=c5d8f259" />
-    <script defer src="portfolio.js?v=114c8741"></script>
+    <link rel="stylesheet" href="styles.css?v=189e7fbf" />
+    <script defer src="portfolio.js?v=b162e9f5"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -359,24 +359,22 @@
               materials with FAISS.
             </p>
           </div>
-          <button
-            type="button"
-            class="zoom ducker-preview"
-            aria-haspopup="dialog"
-            aria-label="Enlarge Ducker screenshot"
-            data-title="Ducker · welcome screen"
+          <video
+            class="ducker-demo"
+            width="800"
+            height="864"
+            poster="assets/ducker-poster.webp"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            aria-label="Ducker demo in Portuguese. A student sets a learning goal, asks about stocks and gets a lesson tailored to their answers."
           >
-            <img
-              width="780"
-              height="656"
-              loading="lazy"
-              src="assets/ducker-preview.webp"
-              alt="Ducker AI’s welcome screen in Portuguese asks for the student’s name, financial goal and investor profile."
-            />
-            <span
-              ><svg class="icon" aria-hidden="true"><use href="#expand" /></svg
-            ></span>
-          </button>
+            <source src="assets/ducker-demo.webm" type="video/webm" />
+            <source src="assets/ducker-demo.mp4" type="video/mp4" />
+            <a href="assets/ducker-demo.mp4">Watch the Ducker demo</a>
+          </video>
           <div>
             <div
               class="examples"

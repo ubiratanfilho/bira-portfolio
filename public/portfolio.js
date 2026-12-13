@@ -89,17 +89,21 @@ for (const group of document.querySelectorAll(".examples")) {
   }
 }
 
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const demo = document.querySelector(".ducker-demo");
+  demo.autoplay = false;
+  demo.pause();
+}
+
 const preview = document.querySelector(".preview");
 const pan = preview.querySelector(".pan");
 for (const zoom of document.querySelectorAll(".zoom")) {
   zoom.addEventListener("click", () => {
-    const screenshot = zoom.classList.contains("ducker-preview");
-    preview.classList.toggle("screenshot", screenshot);
     preview.querySelector("h3").textContent = zoom.dataset.title;
     pan.replaceChildren(zoom.querySelector("img").cloneNode());
     preview.showModal();
     // The test window is at the right edge of each notebook plot.
-    pan.scrollLeft = screenshot ? 0 : pan.scrollWidth;
+    pan.scrollLeft = pan.scrollWidth;
     pan.scrollTop = 0;
   });
 }
