@@ -1,99 +1,109 @@
-// Each figure is drawn at its displayed size and only repainted when it changes.
-function figure(id, draw) {
-  const canvas = document.getElementById(id);
-  const context = canvas.getContext("2d");
-  function paint() {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    const scale = Math.min(window.devicePixelRatio, 2);
-    canvas.width = Math.round(width * scale);
-    canvas.height = Math.round(height * scale);
-    context.setTransform(scale, 0, 0, scale, 0, 0);
-    draw(context, width, height);
-  }
-  new ResizeObserver(paint).observe(canvas);
-  paint();
-}
-
-function seededRandom(seed) {
-  return () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-}
-
-figure("forecast-art", (ctx, w, h) => {
-  const rng = seededRandom(47);
-  ctx.strokeStyle = "#405782";
-  ctx.lineWidth = 0.6;
-  for (let y = h * 0.1; y < h; y += h * 0.17) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y);
-    ctx.stroke();
-  }
-  for (let x = w * 0.05; x < w; x += w * 0.14) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, h);
-    ctx.stroke();
-  }
-  const n = 145;
-  const split = 96;
+// The small chart shows how a distribution can shift between two samples.
+const curves = document.querySelector(".curves");
+for (let i = 0; i <= 9; i++) {
+  const t = i / 9;
+  const mean = 44 + 44 * t;
+  const spread = 13 + 5 * t;
+  const curve = document.createElementNS("http://www.w3.org/2000/svg", "path");
   const points = [];
-  let noise = 0;
-  for (let i = 0; i < n; i++) {
-    noise = noise * 0.63 + (rng() - 0.5) * 0.13;
-    const trend =
-      0.67 -
-      (i / n) * 0.32 +
-      Math.sin(i / 10) * 0.075 +
-      Math.cos(i / 20) * 0.084;
-    points.push([(i * w) / (n - 1), (trend + (i <= split ? noise : 0)) * h]);
+  for (let x = 0; x <= 144; x += 2) {
+    const z = (x - mean) / spread;
+    const y = 74 - (845 / spread) * Math.exp(-0.5 * z * z);
+    points.push(x + "," + y.toFixed(2));
   }
-  function trace(from, to) {
-    ctx.beginPath();
-    ctx.moveTo(...points[from]);
-    for (let i = from + 1; i <= to; i++) ctx.lineTo(...points[i]);
-    ctx.stroke();
+  curve.setAttribute("d", "M" + points.join(" L"));
+  curves.append(curve);
+}
+
+const coil = document.querySelector(".coil");
+for (let i = 0; i < 19; i++) {
+  const t = i / 18;
+  const x = 24 + t * 80;
+  const y = 40 + 5 * Math.sin(t * 2 * Math.PI);
+  const ring = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "ellipse",
+  );
+  ring.setAttribute("cx", x);
+  ring.setAttribute("cy", y);
+  ring.setAttribute("rx", 12 + 4 * Math.cos(Math.PI * 2 * t));
+  ring.setAttribute("ry", 31 - 14 * Math.sin(Math.PI * t));
+  ring.setAttribute(
+    "transform",
+    "rotate(" + (-35 + t * 70) + " " + x + " " + y + ")",
+  );
+  coil.append(ring);
+}
+
+const employers = document.querySelector(".employers");
+const tabs = Array.from(employers.querySelectorAll('[role="tab"]'));
+const horizontal = matchMedia("(max-width: 720px)");
+
+function orientTabs() {
+  employers.setAttribute(
+    "aria-orientation",
+    horizontal.matches ? "horizontal" : "vertical",
+  );
+}
+orientTabs();
+horizontal.addEventListener("change", orientTabs);
+
+function selectRole(chosen) {
+  for (const tab of tabs) {
+    const active = tab === chosen;
+    tab.setAttribute("aria-selected", active);
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
   }
-  ctx.beginPath();
-  ctx.moveTo(...points[split]);
-  for (let i = split; i < n; i++)
-    ctx.lineTo(points[i][0], points[i][1] - ((i - split) / n) * h * 0.6);
-  for (let i = n - 1; i >= split; i--)
-    ctx.lineTo(points[i][0], points[i][1] + ((i - split) / n) * h * 0.6);
-  ctx.fillStyle = "#618eff60";
-  ctx.fill();
-  ctx.lineWidth = 2.2;
-  ctx.strokeStyle = "#c4ddff";
-  trace(0, split);
-  ctx.setLineDash([5, 4]);
-  ctx.strokeStyle = "#8bb6ff";
-  trace(split, n - 1);
-  ctx.setLineDash([]);
-  ctx.beginPath();
-  ctx.arc(...points[split], 3.4, 0, Math.PI * 2);
-  ctx.fillStyle = "#e8f4ff";
-  ctx.fill();
+}
+
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectRole(tab));
+  tab.addEventListener("keydown", (event) => {
+    const forward = horizontal.matches ? "ArrowRight" : "ArrowDown";
+    const back = horizontal.matches ? "ArrowLeft" : "ArrowUp";
+    let target;
+    if (event.key === forward) target = tabs[(index + 1) % tabs.length];
+    else if (event.key === back)
+      target = tabs[(index + tabs.length - 1) % tabs.length];
+    else if (event.key === "Home") target = tabs[0];
+    else if (event.key === "End") target = tabs.at(-1);
+    else return;
+    event.preventDefault();
+    selectRole(target);
+    target.focus();
+  });
 });
 
-figure("pod-art", (ctx, w, h) => {
-  const ink = "#375cc2";
-  ctx.strokeStyle = ink;
-  for (let row = 0; row < 15; row++) {
-    ctx.lineWidth = 0.8;
-    ctx.beginPath();
-    for (let x = 0; x <= w + 1; x += 2) {
-      const amp = h * (0.04 + 0.085 * Math.sin((Math.PI * x) / w) ** 2);
-      const y =
-        h * 0.69 + (row - 7) * 3 + amp * Math.sin((x / w) * 9 + row * 0.16);
-      if (x === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
+for (const group of document.querySelectorAll(".examples")) {
+  const examples = group.querySelectorAll("button");
+  for (const example of examples) {
+    example.addEventListener("click", () => {
+      for (const button of examples) {
+        const selected = button === example;
+        button.setAttribute("aria-pressed", selected);
+        document.getElementById(button.getAttribute("aria-controls")).hidden =
+          !selected;
+      }
+    });
   }
-});
+}
+
+const chart = document.querySelector(".chart");
+const pan = chart.querySelector(".pan");
+for (const zoom of document.querySelectorAll(".zoom")) {
+  zoom.addEventListener("click", () => {
+    const id = zoom.closest("figure").id;
+    const model = document
+      .querySelector('[aria-controls="' + id + '"]')
+      .textContent.trim();
+    chart.querySelector("h3").textContent = "BBAS3 · " + model;
+    pan.replaceChildren(zoom.querySelector("img").cloneNode());
+    chart.showModal();
+    // The test window is at the right edge of each notebook plot.
+    pan.scrollLeft = pan.scrollWidth;
+  });
+}
 
 const track = document.getElementById("publication-track");
 const publications = Array.from(track.children);

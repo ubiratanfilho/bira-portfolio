@@ -14,7 +14,7 @@
   function applyTheme() {
     const theme = preference || (system.matches ? "dark" : "light");
     document.documentElement.dataset.theme = theme;
-    chromeColor.content = theme === "dark" ? "#101923" : "#fbfdff";
+    chromeColor.content = theme === "dark" ? "#0d1625" : "#fbfcff";
     if (toggle) {
       toggle.value = theme === "dark" ? "light" : "dark";
       toggle.title = `Switch to ${toggle.value} mode`;

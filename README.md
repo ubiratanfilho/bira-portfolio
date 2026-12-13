@@ -1,17 +1,31 @@
 # Ubiratan da Motta
 
-Personal portfolio built with HTML, CSS, and browser JavaScript. All assets are served locally. No dependencies, build step, or backend are required.
+Source for [Bira's portfolio](https://ubiratanmotta.vercel.app/).
 
-## Run locally
+## Preview
 
-From the project root, run `python3 -m http.server 4173 --bind 127.0.0.1 --directory public` and open http://127.0.0.1:4173.
+Run `python3 -m http.server 4173 --bind 127.0.0.1 --directory public` in this directory and open [the local page](http://127.0.0.1:4173/). The static site has no build step or external runtime dependencies. The external links take visitors to LinkedIn, Spotify, GitHub or their email app.
 
-## Update
+## What to review
 
-Edit `public/index.html` for the biography, projects, career entries, talks, and links. To add a project, copy one article in the section with the ID `work`. The publications carousel and canvas artwork are in `public/portfolio.js`. Styles are in `public/styles.css`.
+- **Opening.** The two blue words in “building ai, from models to systems” link to the open-source projects and career section. The curves illustrate two different distributions. They use no employer data.
+- **Experience.** Select an organization to read about the work. The arrow keys move between roles. On narrow screens the tabs run horizontally.
+- **Projects.** Compare two detector outputs, follow a question through retrieval and change the forecast model. Select either forecast plot to enlarge it. On phones, the viewer opens at the test interval. Scroll horizontally for the training period.
+- **Publications.** Use the arrows or swipe between the ML hackathon, the Nubank workshop and the Pod & Dev episode.
 
-Vercel serves the `public` directory. Deploy from the linked project root with `npx vercel --prod --scope ubira`.
+## Sources
 
-## Media
+- Bira supplied the cover portrait. The team photo comes from [his post about the ML hackathon](https://www.linkedin.com/feed/update/urn:li:activity:7534247760452120577/). The 1200 × 630 link preview uses the same portrait and typography as the home page.
+- The stage photo is from the [workshop post](https://www.linkedin.com/feed/update/urn:li:activity:7516491818050650115/). The organization logos come from [Bira's profile](https://www.linkedin.com/in/ubiratanmotta/). The podcast links to [Pod & Dev on Spotify](https://open.spotify.com/episode/4jcm0OTb0XNtsjL1NHFw5g).
+- The two [SeaDronesSee](https://seadronessee.cs.uni-tuebingen.de/) frames are saved outputs 1 and 5 of the display cell in the [Faster R-CNN notebook](https://github.com/ubiratanfilho/sea-victims-detection/blob/main/models/faster_rcnn_inference.ipynb). They are separate examples at the same score threshold. The green boxes come from dataset annotations, and the red boxes come from the detector.
+- The English Ducker exchange is an illustrative example. The [retriever](https://github.com/ubiratanfilho/ducker_financial_peer/blob/main/chatbot/tutor.py#L55-L74) uses prior messages to turn follow-ups into standalone questions. The logo comes from the project.
+- The BBAS3 plots come directly from the [forecasting notebook](https://github.com/ubiratanfilho/stocks_forecasting/blob/main/src/models.ipynb). Each shows a single historical run. The page displays saved outputs without running models or requesting credentials.
+- The bundled fonts include their license files in `public/assets/fonts`.
 
-The workshop photographs come from [Ubiratan’s October 2026 post](https://www.linkedin.com/feed/update/urn:li:activity:7516491818050650115/). The organization logos are from the experience section of [Ubiratan’s LinkedIn profile](https://www.linkedin.com/in/ubiratanmotta/). The Ducker mark comes from the [project repository](https://github.com/ubiratanfilho/ducker_financial_peer). The annotated drone frame is an output from the [Faster R-CNN inference notebook](https://github.com/ubiratanfilho/sea-victims-detection/blob/HEAD/models/faster_rcnn_inference.ipynb), using [SeaDronesSee](https://seadronessee.cs.uni-tuebingen.de/). The forecast graphic is an illustration. Font licenses are bundled alongside their files.
+## Edit
+
+Change the copy and links in `public/index.html`, the layout and colors in `public/styles.css`, the controls and illustrations in `public/portfolio.js`, and the saved theme preference in `public/theme.js`. Add new publications at the start of `#publication-track`. The carousel counts the links automatically.
+
+## Deployment
+
+Vercel serves the `public` directory. From the linked project root, run `npx vercel deploy --prod --scope ubira`.

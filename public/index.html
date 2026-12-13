@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fbfdff" />
-    <title>Ubiratan da Motta — Machine Learning Engineer</title>
+    <meta name="theme-color" content="#fbfcff" />
+    <title>bira — Ubiratan da Motta, machine learning engineer</title>
     <meta
       name="description"
-      content="Ubiratan da Motta (Bira) is a machine learning engineer at Nubank. Explore his experience, open-source work and recent publications."
+      content="Ubiratan da Motta (Bira), machine learning engineer at Nubank. Credit models, open-source experiments and talks on building AI systems."
     />
     <link rel="canonical" href="https://ubiratanmotta.vercel.app/" />
     <meta property="og:type" content="website" />
@@ -17,304 +17,561 @@
     />
     <meta
       property="og:description"
-      content="building ai, from models to systems. Experience at Nubank, Hotmart, XP and GOL, open-source work, and recent publications by Ubiratan (Bira) da Motta."
+      content="Building AI, from models to systems. Explore Bira’s work on machine learning at Nubank, open-source projects and recent publications."
     />
     <meta property="og:url" content="https://ubiratanmotta.vercel.app/" />
     <meta
       property="og:image"
-      content="https://ubiratanmotta.vercel.app/assets/bira-portrait.jpg"
+      content="https://ubiratanmotta.vercel.app/assets/bira-social.jpg"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Ubiratan da Motta, machine learning engineer, speaking at the Codex workshop."
+      content="Ubiratan da Motta, machine learning engineer, speaking at Nubank."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link
       rel="preload"
-      href="/assets/fonts/nunito.woff2"
+      href="assets/fonts/nunito.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <script src="/theme.js"></script>
-    <link rel="stylesheet" href="/styles.css" />
-    <script defer src="/portfolio.js"></script>
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="portfolio.js"></script>
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
-    <header class="masthead">
-      <div class="wrap nav-inner">
-        <a href="#top" class="brand" aria-label="bira, home">bira</a>
-        <nav aria-label="Main navigation">
-          <a href="#experience">experience</a>
-          <a href="#work">open-source work</a>
-          <a href="#publications">publications</a>
-        </nav>
-        <div class="nav-actions">
-          <a class="nav-contact" href="#contact"
-            >get in touch <span aria-hidden="true">↗</span></a
-          >
-          <button
-            type="button"
-            class="theme-toggle"
-            aria-label="Change color theme"
-            hidden
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <g class="sun">
-                <circle cx="12" cy="12" r="4" />
-                <path
-                  d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
-                />
-              </g>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="out" viewBox="0 0 20 20">
+        <path d="M4 16 16 4 M5 4h11v11" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 20 20">
+        <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" />
+      </symbol>
+      <symbol id="right" viewBox="0 0 20 20">
+        <path d="M2 10h16m-6-6 6 6-6 6" />
+      </symbol>
+    </svg>
+    <header class="wrap masthead">
+      <a href="#top" class="brand" aria-label="bira, home">bira</a>
+      <nav aria-label="Main navigation">
+        <a href="#experience">experience</a>
+        <a href="#work">open-source work</a>
+        <a href="#publications">publications</a>
+      </nav>
+      <div class="actions">
+        <a class="link contact" href="#contact"
+          >get in touch
+          <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+        ></a>
+        <button
+          class="theme-toggle"
+          aria-label="Change color theme"
+          type="button"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
               <path
-                class="moon"
-                d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
               />
-            </svg>
-          </button>
-        </div>
+            </g>
+            <path
+              class="moon"
+              d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"
+            />
+          </svg>
+        </button>
       </div>
     </header>
     <main id="main">
-      <section class="hero wrap" aria-labelledby="name">
+      <section class="wrap hero" aria-labelledby="headline">
         <div class="intro">
-          <p class="eyebrow">machine learning engineer</p>
-          <h1 id="name">bira</h1>
-          <p class="tagline">building ai, from models to systems</p>
+          <p class="mono">machine learning engineer</p>
+          <h1 id="headline">
+            <span
+              >building ai,
+              <svg class="curves" viewBox="0 0 144 84" aria-hidden="true"></svg
+            ></span>
+            <span
+              >from
+              <a href="#work" title="Explore the models in my projects"
+                >models</a
+              ></span
+            >
+            <span
+              >to
+              <a href="#experience" title="See the systems I work on"
+                >systems</a
+              ></span
+            >
+          </h1>
+          <p class="lede">
+            I’m Bira. At <strong>Nubank</strong>, I build tools to deploy and
+            monitor credit models for small businesses.
+          </p>
         </div>
         <img
           class="portrait"
-          src="/assets/workshop-portrait.jpg"
-          width="1087"
-          height="1446"
+          src="assets/bira-speaking.png"
+          width="480"
+          height="480"
           fetchpriority="high"
-          alt="Ubiratan speaking at the Codex workshop at Nubank."
+          alt="Ubiratan da Motta speaking into a microphone at Nubank."
         />
-      </section>
-      <section id="experience" class="career section">
-        <div class="wrap career-layout">
-          <h2 class="career-title">experience</h2>
-          <div class="career-list">
-            <details open>
-              <summary>
-                <span class="period"
-                  ><span class="live-dot"></span> Jun 2026 — Present</span
-                ><span class="job"
-                  ><img
-                    class="org-logo"
-                    src="/assets/organizations/nubank.jpg"
-                    width="42"
-                    height="42"
-                    alt=""
-                  /><b>Nubank</b
-                  ><span>Software Engineer, Machine Learning</span></span
-                ><span class="toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="job-body">
-                <p>
-                  I build ML infrastructure for the small-business credit card
-                  team. My work spans deployment, feature data, and monitoring
-                  across deep learning and traditional credit models. We combine
-                  AI agents with statistical methods to investigate unusual
-                  model behavior.
-                </p>
-              </div>
-            </details>
-            <details>
-              <summary>
-                <span class="period">Mar 2025 — Jun 2026</span
-                ><span class="job"
-                  ><img
-                    class="org-logo"
-                    src="/assets/organizations/hotmart.jpg"
-                    width="42"
-                    height="42"
-                    alt=""
-                  /><b>Hotmart</b><span>AI Engineer</span></span
-                ><span class="toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="job-body">
-                <p>
-                  I helped build Tutor, a multi-agent assistant that answers
-                  students’ questions using their course content. I also worked
-                  on recommendation systems, tools for creators to sell their
-                  own agents, and mentored an AI engineering intern.
-                </p>
-              </div>
-            </details>
-            <details>
-              <summary>
-                <span class="period">May 2024 — Mar 2025</span
-                ><span class="job"
-                  ><img
-                    class="org-logo"
-                    src="/assets/organizations/xp.jpg"
-                    width="42"
-                    height="42"
-                    alt=""
-                  /><b>XP Inc.</b><span>Analytics &amp; AI Engineer</span></span
-                ><span class="toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="job-body">
-                <p>
-                  I cut data pipeline costs by up to 70% by tuning clusters,
-                  code, and table layouts. After moving to AI Core, I worked on
-                  a customer support assistant that retrieved knowledge and
-                  called APIs.
-                </p>
-              </div>
-            </details>
-            <details>
-              <summary>
-                <span class="period">Sep 2022 — May 2024</span
-                ><span class="job"
-                  ><img
-                    class="org-logo"
-                    src="/assets/organizations/gol.jpg"
-                    width="42"
-                    height="42"
-                    alt=""
-                  /><b>GOL Airlines</b
-                  ><span
-                    >Analytics Engineering Intern → Analytics Engineer</span
-                  ></span
-                ><span class="toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="job-body">
-                <p>
-                  I wrote PySpark and SQL pipelines in Databricks, built a
-                  customer scoring model for service prioritization, and
-                  contributed to revenue analysis using ensemble methods.
-                </p>
-              </div>
-            </details>
-            <details>
-              <summary>
-                <span class="period">2020 — 2024</span
-                ><span class="job"
-                  ><img
-                    class="org-logo"
-                    src="/assets/organizations/maua.jpg"
-                    width="42"
-                    height="42"
-                    alt=""
-                  /><b>Mauá Institute of Technology</b
-                  ><span>Bachelor’s degree in Computer Engineering</span></span
-                ><span class="toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="job-body">
-                <p>
-                  I tutored engineering students in algorithms and Python,
-                  co-built Ducker for my thesis, and completed Udacity’s AI
-                  Programming with Python Nanodegree on an AWS scholarship.
-                </p>
-              </div>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section id="work" class="wrap section" aria-labelledby="work-title">
-        <div class="section-heading">
-          <div>
-            <h2 id="work-title">open-source work</h2>
-          </div>
-          <a class="text-link" href="https://github.com/ubiratanfilho"
-            >more on GitHub <span aria-hidden="true">↗</span></a
-          >
-        </div>
-        <div class="projects">
-          <article>
-            <a
-              class="project"
-              href="https://github.com/ubiratanfilho/ducker_financial_peer"
-            >
-              <div class="project-art ducker-art" aria-hidden="true">
-                <div class="duck-halo"></div>
-                <div class="duck-sheet sheet-back"></div>
-                <div class="duck-sheet sheet-mid"></div>
-                <div class="duck-sheet sheet-front">
-                  <img
-                    src="/assets/ducker.webp"
-                    width="90"
-                    height="90"
-                    loading="lazy"
-                    alt=""
-                  />
-                  <div class="sheet-lines"></div>
-                </div>
-              </div>
-              <p class="category">Retrieval-augmented generation</p>
-              <h3>Ducker <span aria-hidden="true">↗</span></h3>
-              <p class="description">
-                A financial education tutor. For my engineering thesis, my
-                teammates and I built a system that retrieves course material to
-                match a learner’s goals.
-              </p>
-              <p class="stack">Python <i></i> FAISS <i></i> Streamlit</p></a
-            >
-          </article>
-          <article>
-            <a
-              class="project"
-              href="https://github.com/ubiratanfilho/sea-victims-detection"
-            >
-              <div class="project-art sea-art">
-                <img
-                  loading="lazy"
-                  src="/assets/sea-detection.webp"
-                  width="512"
-                  height="512"
-                  alt="Aerial image from the inference notebook with bounding boxes around swimmers and a buoy."
-                /><span class="image-caption">SeaDronesSee / inference</span>
-              </div>
-              <p class="category">Computer vision</p>
-              <h3>Search at sea <span aria-hidden="true">↗</span></h3>
-              <p class="description">
-                Can a detector spot a swimmer from a drone? Training and
-                inference notebooks for Faster R-CNN and YOLOv8 on the
-                SeaDronesSee dataset.
-              </p>
-              <p class="stack">
-                PyTorch <i></i> YOLOv8 <i></i> Object detection
-              </p></a
-            >
-          </article>
-          <article>
-            <a
-              class="project"
-              href="https://github.com/ubiratanfilho/stocks_forecasting"
-            >
-              <div class="project-art forecast-art" aria-hidden="true">
-                <canvas id="forecast-art"></canvas
-                ><span class="image-caption">Historical / forecast</span>
-              </div>
-              <p class="category">Time series</p>
-              <h3>Forecasting B3 <span aria-hidden="true">↗</span></h3>
-              <p class="description">
-                A group project comparing statistical and machine learning
-                forecasts for Brazilian stocks, with a search agent that adds
-                company context.
-              </p>
-              <p class="stack">AutoARIMA <i></i> Prophet <i></i> XGBoost</p></a
-            >
-          </article>
-        </div>
       </section>
 
       <section
+        class="tint section"
+        id="experience"
+        aria-labelledby="experience-title"
+      >
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="experience-title">experience</h2>
+            <a class="link" href="https://www.linkedin.com/in/ubiratanmotta/"
+              >linkedin
+              <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </div>
+          <div class="career">
+            <div
+              class="employers"
+              role="tablist"
+              aria-label="Employers and education"
+              aria-orientation="vertical"
+            >
+              <button
+                type="button"
+                id="nubank-tab"
+                role="tab"
+                aria-controls="nubank"
+                aria-selected="true"
+              >
+                <img
+                  src="assets/organizations/nubank.jpg"
+                  width="38"
+                  height="38"
+                  alt=""
+                />Nubank
+              </button>
+              <button
+                type="button"
+                id="hotmart-tab"
+                role="tab"
+                aria-controls="hotmart"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <img
+                  src="assets/organizations/hotmart.jpg"
+                  width="38"
+                  height="38"
+                  alt=""
+                />Hotmart
+              </button>
+              <button
+                type="button"
+                id="xp-tab"
+                role="tab"
+                aria-controls="xp"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <img
+                  src="assets/organizations/xp.jpg"
+                  width="38"
+                  height="38"
+                  alt=""
+                />XP Inc.
+              </button>
+              <button
+                type="button"
+                id="gol-tab"
+                role="tab"
+                aria-controls="gol"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <img
+                  src="assets/organizations/gol.jpg"
+                  width="38"
+                  height="38"
+                  alt=""
+                />GOL Airlines
+              </button>
+              <button
+                type="button"
+                id="maua-tab"
+                role="tab"
+                aria-controls="maua"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <img
+                  src="assets/organizations/maua.jpg"
+                  width="38"
+                  height="38"
+                  alt=""
+                />Mauá
+              </button>
+            </div>
+            <div class="roles">
+              <article
+                id="nubank"
+                role="tabpanel"
+                aria-labelledby="nubank-tab"
+                tabindex="0"
+              >
+                <p class="mono">
+                  <span class="current"></span>jun 2026 — present
+                </p>
+                <h3>Software Engineer, Machine Learning</h3>
+                <p>
+                  On the small-business credit card team, I build the
+                  infrastructure that supplies features to our models and
+                  deploys them. We run deep neural networks alongside
+                  traditional credit models.
+                </p>
+                <p>
+                  When predictions shift, we combine statistical anomaly
+                  detection with AI agents to investigate what changed.
+                </p>
+                <a
+                  class="link"
+                  href="https://www.linkedin.com/feed/update/urn:li:activity:7516491818050650115/"
+                  >my workshop on model monitoring
+                  <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+                ></a>
+              </article>
+              <article
+                id="hotmart"
+                role="tabpanel"
+                aria-labelledby="hotmart-tab"
+                tabindex="0"
+                hidden
+              >
+                <p class="mono">mar 2025 — jun 2026</p>
+                <h3>AI Engineer</h3>
+                <p>
+                  I helped build Tutor, a team of AI agents that answers
+                  students’ questions using material from their courses.
+                </p>
+                <p>
+                  I also worked on recommendations, built tools for creators to
+                  sell their own agents and mentored an AI engineering intern.
+                </p>
+                <a
+                  class="link"
+                  href="https://open.spotify.com/episode/4jcm0OTb0XNtsjL1NHFw5g"
+                  >our conversation on Pod &amp; Dev
+                  <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+                ></a>
+              </article>
+              <article
+                id="xp"
+                role="tabpanel"
+                aria-labelledby="xp-tab"
+                tabindex="0"
+                hidden
+              >
+                <p class="mono">may 2024 — mar 2025</p>
+                <h3>Analytics &amp; AI Engineer</h3>
+                <p>
+                  I cut data pipeline costs by up to 70% by tuning clusters,
+                  changing table layouts and rewriting code.
+                </p>
+                <p>
+                  After moving to AI Core, I worked on a support assistant that
+                  could look up documentation and call APIs to answer customers’
+                  questions.
+                </p>
+              </article>
+              <article
+                id="gol"
+                role="tabpanel"
+                aria-labelledby="gol-tab"
+                tabindex="0"
+                hidden
+              >
+                <p class="mono">sep 2022 — may 2024</p>
+                <h3>Analytics Engineer</h3>
+                <p>
+                  I joined as an analytics engineering intern and stayed on as
+                  an engineer. I wrote PySpark and SQL pipelines in Databricks
+                  and built a model to help prioritize customer service
+                  requests.
+                </p>
+                <p>
+                  I also worked on revenue analysis using ensembles of models.
+                </p>
+              </article>
+              <article
+                id="maua"
+                role="tabpanel"
+                aria-labelledby="maua-tab"
+                tabindex="0"
+                hidden
+              >
+                <p class="mono">2020 — 2024</p>
+                <h3>Computer Engineering</h3>
+                <p>
+                  I earned my bachelor’s degree at Mauá Institute of Technology,
+                  where I tutored students in Python and algorithms. An AWS
+                  scholarship also took me through Udacity’s AI Programming with
+                  Python program.
+                </p>
+                <p>
+                  For my thesis, two classmates and I built a financial
+                  education tutor called Ducker.
+                </p>
+                <a class="link" href="#ducker"
+                  >how Ducker works
+                  <svg class="icon down" aria-hidden="true">
+                    <use href="#right" /></svg
+                ></a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section" id="work" aria-labelledby="work-title">
+        <div class="section-head">
+          <h2 id="work-title">open-source work</h2>
+          <a class="link" href="https://github.com/ubiratanfilho"
+            >all repositories
+            <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+        <article class="feature" aria-labelledby="sea-title">
+          <div class="sea-intro">
+            <p class="mono">computer vision</p>
+            <h3 id="sea-title">search at sea</h3>
+            <p>
+              A swimmer can occupy just a few pixels in a drone image. For this
+              experiment, I resized SeaDronesSee frames to 256 × 256 pixels and
+              ran Faster R-CNN with a ResNet-18 backbone.
+            </p>
+          </div>
+          <div
+            class="examples"
+            role="group"
+            aria-label="Compare notebook outputs"
+          >
+            <button type="button" aria-pressed="true" aria-controls="hit">
+              detected
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="miss">
+              missed
+            </button>
+          </div>
+          <div class="outputs" aria-live="polite" aria-atomic="true">
+            <figure id="hit">
+              <img
+                loading="lazy"
+                src="assets/detected.png"
+                width="512"
+                height="512"
+                alt="The model’s red boxes overlap green annotations for swimmers and a buoy in sunlit water."
+              />
+              <figcaption>
+                The red boxes show predictions that scored at least 0.50. In
+                this frame, they overlap the green annotations for the swimmers
+                and the buoy.
+              </figcaption>
+            </figure>
+            <figure id="miss" hidden>
+              <img
+                loading="lazy"
+                src="assets/missed.png"
+                width="512"
+                height="512"
+                alt="A single green swimmer label near the upper left of a dark sea, with no red prediction."
+              />
+              <figcaption>
+                The green box at the top left marks a swimmer. No prediction
+                reaches 0.50 here. A lower cutoff can catch more swimmers at the
+                cost of more false alarms.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="feature-links">
+            <a
+              class="link"
+              href="https://github.com/ubiratanfilho/sea-victims-detection/blob/main/models/faster_rcnn_inference.ipynb"
+              >inference notebook
+              <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+            ></a>
+            <a
+              class="link muted"
+              href="https://github.com/ubiratanfilho/sea-victims-detection"
+              >repository
+              <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </div>
+        </article>
+        <div class="pair">
+          <article id="ducker">
+            <p class="mono">retrieval-augmented generation</p>
+            <h3>ducker</h3>
+            <p>
+              For our thesis, we built a financial education tutor. Ducker uses
+              the conversation so far to turn a follow-up into a standalone
+              question, then searches course material with FAISS.
+            </p>
+            <div class="example-block">
+              <div
+                class="examples"
+                role="group"
+                aria-label="Illustrative Ducker conversation"
+              >
+                <button
+                  type="button"
+                  aria-pressed="true"
+                  aria-controls="follow-up"
+                >
+                  follow-up
+                </button>
+                <button
+                  type="button"
+                  aria-pressed="false"
+                  aria-controls="rewritten"
+                >
+                  search query
+                </button>
+              </div>
+              <div
+                class="example-content tutor"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <img
+                  class="ducker-mark"
+                  src="assets/ducker.webp"
+                  alt=""
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                />
+                <div id="follow-up">
+                  <p class="mono">example conversation</p>
+                  <p>“How do savings accounts work?”</p>
+                  <p>“What about inflation?”</p>
+                </div>
+                <div id="rewritten" hidden>
+                  <p class="mono">example rewrite</p>
+                  <p>
+                    “How does inflation affect the purchasing power of money in
+                    a savings account?”
+                  </p>
+                </div>
+              </div>
+            </div>
+            <a
+              class="link"
+              href="https://github.com/ubiratanfilho/ducker_financial_peer/blob/main/chatbot/tutor.py#L55-L74"
+              >see the retrieval code
+              <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </article>
+          <article>
+            <p class="mono">time series</p>
+            <h3>forecasting b3</h3>
+            <p>
+              We held out the last 20% of Banco do Brasil’s price history in our
+              dataset. Both models trained on the same earlier prices. Compare
+              the forecasts in green with the actual prices in orange.
+            </p>
+            <div class="example-block">
+              <div
+                class="examples"
+                role="group"
+                aria-label="Compare saved BBAS3 forecasts"
+              >
+                <button type="button" aria-pressed="true" aria-controls="arima">
+                  AutoARIMA
+                </button>
+                <button type="button" aria-pressed="false" aria-controls="xgb">
+                  XGBoost
+                </button>
+              </div>
+              <div
+                class="example-content forecasts"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <figure id="arima">
+                  <button
+                    type="button"
+                    class="zoom"
+                    aria-haspopup="dialog"
+                    aria-label="View full-size AutoARIMA chart"
+                  >
+                    <img
+                      width="1307"
+                      height="352"
+                      loading="lazy"
+                      src="assets/auto-arima.png"
+                      alt="AutoARIMA projects a steady rise while the actual BBAS3 price falls, then rises sharply."
+                    /><span
+                      ><svg class="icon" aria-hidden="true">
+                        <use href="#expand" /></svg
+                    ></span>
+                  </button>
+                  <figcaption>
+                    AutoARIMA projects a gradual rise. It misses both the
+                    initial drop and the rebound.
+                  </figcaption>
+                </figure>
+                <figure id="xgb" hidden>
+                  <button
+                    type="button"
+                    class="zoom"
+                    aria-haspopup="dialog"
+                    aria-label="View full-size XGBoost chart"
+                  >
+                    <img
+                      width="1307"
+                      height="352"
+                      loading="lazy"
+                      src="assets/xgboost.png"
+                      alt="The recursive XGBoost forecast is nearly flat while the actual price changes sharply."
+                    /><span
+                      ><svg class="icon" aria-hidden="true">
+                        <use href="#expand" /></svg
+                    ></span>
+                  </button>
+                  <figcaption>
+                    XGBoost feeds each forecast into the next step. In this run
+                    its predictions quickly flatten out.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            <a
+              class="link"
+              href="https://github.com/ubiratanfilho/stocks_forecasting/blob/main/src/models.ipynb"
+              >see the forecasting notebook
+              <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+            ></a>
+          </article>
+        </div>
+      </section>
+      <section
         id="publications"
-        class="publications section"
-        aria-labelledby="publications-title"
+        class="section tint"
+        aria-labelledby="pub-title"
         aria-roledescription="carousel"
       >
         <div class="wrap">
-          <div class="section-heading">
-            <h2 id="publications-title">recent publications</h2>
+          <div class="section-head">
+            <h2 id="pub-title">recent publications</h2>
             <div class="carousel-controls" hidden>
               <button
                 type="button"
@@ -322,20 +579,18 @@
                 aria-label="Previous publication"
                 aria-controls="publication-track"
               >
-                ←
+                <svg class="icon back" aria-hidden="true">
+                  <use href="#right" />
+                </svg>
               </button>
-              <span
-                id="publication-position"
-                role="status"
-                aria-atomic="true"
-              ></span>
+              <span id="publication-position" class="mono" role="status"></span>
               <button
                 type="button"
                 id="next"
                 aria-label="Next publication"
                 aria-controls="publication-track"
               >
-                →
+                <svg class="icon" aria-hidden="true"><use href="#right" /></svg>
               </button>
             </div>
           </div>
@@ -348,71 +603,126 @@
           >
             <a
               class="publication"
-              href="https://www.linkedin.com/feed/update/urn:li:activity:7516491818050650115/"
-              ><div class="talk-art">
-                <img
-                  src="/assets/workshop-stage.webp"
-                  alt="The auditorium and projected screen during the workshop at Nubank."
-                  loading="lazy"
-                  width="480"
-                  height="639"
-                />
-              </div>
-              <div class="publication-copy">
-                <p class="category">workshop · oct 2026</p>
-                <h3>Monitoring ML models with Codex</h3>
-                <p>
-                  I shared how our team pairs agents with statistical anomaly
-                  detection at a workshop with engineers from Nubank and OpenAI.
-                </p>
-                <span class="text-link">read the post ↗</span>
-              </div></a
+              href="https://www.linkedin.com/feed/update/urn:li:activity:7534247760452120577/"
             >
+              <img
+                class="publication-art"
+                src="assets/chiron-team.jpg"
+                width="1280"
+                height="853"
+                alt="The four members of Team Chiron at Nubank’s machine learning hackathon."
+                loading="lazy"
+              />
+              <div>
+                <p class="mono">linkedin · dec 2026</p>
+                <h3>winning nubank’s ml hackathon</h3>
+                <p>
+                  Has another team already built the feature I need? In two
+                  days, my teammates on Chiron and I built a tool that uses AI
+                  agents to find existing features across Nubank and map their
+                  relationships in a graph.
+                </p>
+                <span class="link"
+                  >read the post
+                  <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+                ></span>
+              </div>
+            </a>
+            <a
+              class="publication"
+              href="https://www.linkedin.com/feed/update/urn:li:activity:7516491818050650115/"
+            >
+              <img
+                class="publication-art"
+                src="assets/workshop-stage.webp"
+                width="480"
+                height="639"
+                alt="Workshop stage at Nubank."
+                loading="lazy"
+              />
+              <div>
+                <p class="mono">workshop · oct 2026</p>
+                <h3>monitoring ml models with codex</h3>
+                <p>
+                  At a workshop with Nubank and OpenAI engineers, I showed how
+                  our team pairs statistical anomaly detection with AI agents to
+                  investigate changes in model behavior.
+                </p>
+                <span class="link"
+                  >read the post
+                  <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+                ></span>
+              </div>
+            </a>
             <a
               class="publication"
               href="https://open.spotify.com/episode/4jcm0OTb0XNtsjL1NHFw5g"
-              ><div class="pod-art" aria-hidden="true">
-                <span>Pod<br /><i>&amp;</i> Dev</span
-                ><canvas id="pod-art"></canvas>
-              </div>
-              <div class="publication-copy">
-                <p class="category">podcast · feb 2026</p>
-                <h3>Why Hotmart built its own AI platform</h3>
-                <p>
-                  I joined Thiago Fonseca and Valter Pereira to discuss how
-                  separate AI experiments grew into a shared platform for
-                  agents.
-                </p>
-                <span class="text-link">listen to episode 105 ↗</span
-                ><small>35 min · in Portuguese</small>
-              </div></a
             >
+              <div class="publication-art podcast" aria-hidden="true">
+                <svg class="coil" viewBox="0 0 128 80"></svg>pod &amp; dev
+              </div>
+              <div>
+                <p class="mono">podcast · feb 2026</p>
+                <h3>why hotmart built its own ai platform</h3>
+                <p>
+                  I joined Thiago Fonseca and Valter Pereira to talk about how
+                  separate experiments at Hotmart grew into a shared platform
+                  for building AI agents.
+                </p>
+                <span class="link"
+                  >listen to episode 105
+                  <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+                ></span>
+                <small>35 min · in Portuguese</small>
+              </div>
+            </a>
           </div>
         </div>
       </section>
-
-      <footer id="contact">
-        <div class="wrap">
-          <div class="contact-main">
-            <h2>socials</h2>
-            <div class="contact-links">
-              <a href="mailto:ubfilho16@gmail.com"
-                >ubfilho16@gmail.com <span aria-hidden="true">↗</span></a
-              >
-              <a href="https://www.linkedin.com/in/ubiratanmotta/"
-                >linkedin <span aria-hidden="true">↗</span></a
-              >
-              <a href="https://github.com/ubiratanfilho"
-                >github <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </div>
-          <div class="colophon">
-            <span>Ubiratan da Motta</span>
-            <a href="#top">back to top ↑</a>
-          </div>
-        </div>
-      </footer>
     </main>
+    <dialog class="chart" aria-labelledby="chart-title">
+      <div class="section-head">
+        <h3 id="chart-title"></h3>
+        <form method="dialog">
+          <button type="submit" aria-label="Close chart" autofocus>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 20 20">
+              <path d="M4 4l12 12M4 16 16 4" />
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div
+        class="pan"
+        tabindex="0"
+        role="region"
+        aria-label="Full-size chart"
+      ></div>
+    </dialog>
+    <footer class="wrap" id="contact">
+      <div class="socials">
+        <h2>socials</h2>
+        <div>
+          <a class="link" href="mailto:ubfilho16@gmail.com"
+            >ubfilho16@gmail.com
+            <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a class="link" href="https://www.linkedin.com/in/ubiratanmotta/"
+            >linkedin
+            <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a class="link" href="https://github.com/ubiratanfilho"
+            >github
+            <svg class="icon" aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+      </div>
+      <div class="colophon">
+        <span>Ubiratan da Motta</span>
+        <a class="link" href="#top"
+          >back to top
+          <svg class="icon up" aria-hidden="true"><use href="#right" /></svg
+        ></a>
+      </div>
+    </footer>
   </body>
 </html>
