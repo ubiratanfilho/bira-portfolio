@@ -400,7 +400,25 @@ h1:has(a[href="#experience"]:is(:hover, :focus-visible))
   font-weight: 500;
   margin-top: 14px;
 }
+.roles .mono:not(:first-child) {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.roles ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.roles li {
+  padding-left: 0.65em;
+  text-indent: -0.65em;
+}
+.roles li + li {
+  margin-top: 8px;
+}
 article p:not(.mono),
+.roles ul,
 .publication p:not(.mono) {
   color: var(--copy);
   font-size: clamp(16px, 1.27vw, 18px);
