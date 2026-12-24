@@ -416,14 +416,9 @@ h1:has(a[href="#experience"]:is(:hover, :focus-visible))
 .roles li + li {
   margin-top: 0.8em;
 }
-.roles mark {
-  color: var(--ink);
+.roles .metric {
   font-weight: 700;
   white-space: nowrap;
-  background: linear-gradient(
-    transparent 56%,
-    color-mix(in srgb, var(--blue) 22%, transparent) 56%
-  );
 }
 article p:not(.mono),
 .roles ul,
