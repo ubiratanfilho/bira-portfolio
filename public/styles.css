@@ -313,7 +313,8 @@ h1:has(a[href="#experience"]:is(:hover, :focus-visible))
   line-height: 1.48;
   text-wrap: pretty;
 }
-.lede strong {
+.lede strong,
+.roles strong {
   color: var(--ink);
   font-weight: 640;
 }
@@ -406,16 +407,23 @@ h1:has(a[href="#experience"]:is(:hover, :focus-visible))
   border-top: 1px solid var(--line);
 }
 .roles ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  margin-block-end: 0;
+  padding-inline-start: 1.2em;
 }
-.roles li {
-  padding-left: 0.65em;
-  text-indent: -0.65em;
+.roles li::marker {
+  color: var(--blue);
 }
 .roles li + li {
-  margin-top: 8px;
+  margin-top: 0.8em;
+}
+.roles mark {
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+  background: linear-gradient(
+    transparent 56%,
+    color-mix(in srgb, var(--blue) 22%, transparent) 56%
+  );
 }
 article p:not(.mono),
 .roles ul,
