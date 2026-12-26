@@ -179,7 +179,6 @@ nav,
 .socials,
 .colophon,
 .carousel-controls,
-.feature-links,
 .examples {
   display: flex;
   align-items: center;
@@ -567,13 +566,6 @@ figcaption {
   font-size: 15px;
   color: var(--copy);
 }
-.feature-links {
-  flex-wrap: wrap;
-  gap: 0 24px;
-}
-.muted {
-  color: var(--muted);
-}
 .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -917,12 +909,6 @@ figcaption {
     width: min(100%, 490px);
     margin: 12px auto 0;
     border-radius: 10px;
-  }
-  .feature-links {
-    gap: 0 16px;
-  }
-  .feature-links .link {
-    font-size: 14px;
   }
   .carousel-controls {
     gap: 3px;
