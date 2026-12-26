@@ -40,7 +40,7 @@
       crossorigin
     />
     <script src="theme.js"></script>
-    <link rel="stylesheet" href="styles.css?v=e0b06209" />
+    <link rel="stylesheet" href="styles.css?v=938605b0" />
     <script defer src="portfolio.js?v=b162e9f5"></script>
   </head>
   <body id="top">
@@ -395,6 +395,12 @@
               turn a follow-up into a standalone question, then searches course
               materials with FAISS.
             </p>
+            <a
+              class="link"
+              href="https://github.com/ubiratanfilho/ducker_financial_peer"
+              >repository
+              <svg class="icon" aria-hidden="true"><use href="#out" /></svg>
+            </a>
           </div>
           <video
             class="ducker-demo"
@@ -412,68 +418,6 @@
             <source src="assets/ducker-demo.mp4" type="video/mp4" />
             <a href="assets/ducker-demo.mp4">Watch the Ducker demo</a>
           </video>
-          <div>
-            <div
-              class="examples"
-              role="group"
-              aria-label="Illustrative Ducker conversation"
-            >
-              <button
-                type="button"
-                aria-pressed="true"
-                aria-controls="follow-up"
-              >
-                follow-up
-              </button>
-              <button
-                type="button"
-                aria-pressed="false"
-                aria-controls="rewritten"
-              >
-                search query
-              </button>
-            </div>
-            <div
-              class="example-content tutor"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              <img
-                class="ducker-mark"
-                src="assets/ducker.webp"
-                alt=""
-                width="40"
-                height="40"
-                loading="lazy"
-              />
-              <div id="follow-up">
-                <p class="mono">example conversation</p>
-                <p>“How do savings accounts work?”</p>
-                <p>“What about inflation?”</p>
-              </div>
-              <div id="rewritten" hidden>
-                <p class="mono">example rewrite</p>
-                <p>
-                  “How does inflation affect the purchasing power of money in a
-                  savings account?”
-                </p>
-              </div>
-            </div>
-            <div class="feature-links">
-              <a
-                class="link"
-                href="https://github.com/ubiratanfilho/ducker_financial_peer/blob/main/chatbot/tutor.py#L55-L74"
-                >retrieval code
-                <svg class="icon" aria-hidden="true"><use href="#out" /></svg
-              ></a>
-              <a
-                class="link muted"
-                href="https://github.com/ubiratanfilho/ducker_financial_peer"
-                >repository
-                <svg class="icon" aria-hidden="true"><use href="#out" /></svg>
-              </a>
-            </div>
-          </div>
         </article>
         <div class="pair">
           <article aria-labelledby="b3-title">
