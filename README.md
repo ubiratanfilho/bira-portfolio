@@ -10,7 +10,7 @@ Run `python3 -m http.server 4173 --bind 127.0.0.1 --directory public` in this di
 
 - **Opening.** The two blue words in “building ai, from models to systems” link to the open-source projects and career section. The curves illustrate two different distributions. They use no employer data.
 - **Experience.** Select an organization to read about the work. The arrow keys move between roles. On narrow screens the tabs run horizontally.
-- **Projects.** The four projects form a 2×2 grid on desktop and stack on narrow screens. Try the Memoraize flashcard and reveal the answer. Ducker’s silent demo loops inline. Use the player to pause or view it full screen. With reduced motion enabled, press play to start. Compare the two BBAS3 forecasts and select either plot for a closer look. On phones, the plots open at the test interval. Filter Damian Lillard’s shot chart by point value.
+- **Projects.** Four compact previews form a 2×2 grid on desktop and stack on narrow screens. Try a demo in place or expand it for more detail. The Memoraize flashcard, BBAS3 model and HotShot shot filter keep their state when you expand the demo and close it with Esc or the close button. On phones, the expanded plots open at the test interval. Ducker’s silent video loops inline unless you prefer reduced motion. Select “watch demo” to play it from the start in a larger view.
 - **Publications.** Use the arrows or swipe between the ML hackathon, the Nubank workshop and the Pod & Dev episode.
 
 ## Sources

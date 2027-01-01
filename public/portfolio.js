@@ -89,22 +89,44 @@ for (const group of document.querySelectorAll(".examples")) {
   }
 }
 
+const demo = document.querySelector(".ducker-demo");
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const demo = document.querySelector(".ducker-demo");
   demo.autoplay = false;
   demo.pause();
 }
 
 const preview = document.querySelector(".preview");
-const pan = preview.querySelector(".pan");
-for (const zoom of document.querySelectorAll(".zoom")) {
-  zoom.addEventListener("click", () => {
-    preview.querySelector("h3").textContent = zoom.dataset.title;
-    pan.replaceChildren(zoom.querySelector("img").cloneNode());
+for (const trigger of document.querySelectorAll(".expand, .zoom")) {
+  const project = trigger.closest("article");
+  trigger.addEventListener("click", () => {
+    // Move the live example so the selected chart, filter or card stays in sync.
+    const slot = document.createElement("div");
+    slot.style.height = project.offsetHeight + "px";
+    const hasVideo = project.contains(demo);
+    const wasPlaying = hasVideo && !demo.paused;
+    project.replaceWith(slot);
+    preview.append(project);
+    preview.setAttribute(
+      "aria-labelledby",
+      project.getAttribute("aria-labelledby"),
+    );
     preview.showModal();
-    // The test window is at the right edge of each notebook plot.
-    pan.scrollLeft = pan.scrollWidth;
-    pan.scrollTop = 0;
+    if (hasVideo) {
+      demo.currentTime = 0;
+      demo.play();
+    }
+    preview.onclose = () => {
+      slot.replaceWith(project);
+      if (hasVideo) {
+        if (wasPlaying) demo.play();
+        else demo.pause();
+      }
+      // Switching forecasts can hide the plot that opened the dialog.
+      const target = trigger.closest("[hidden]")
+        ? project.querySelector(".expand")
+        : trigger;
+      target.focus({ preventScroll: true });
+    };
   });
 }
 
