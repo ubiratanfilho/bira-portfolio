@@ -40,7 +40,7 @@
       crossorigin
     />
     <script src="theme.js"></script>
-    <link rel="stylesheet" href="styles.css?v=4480d0e0" />
+    <link rel="stylesheet" href="styles.css?v=d5f30e7c" />
     <script defer src="portfolio.js?v=b162e9f5"></script>
   </head>
   <body id="top">
@@ -385,8 +385,43 @@
             <svg class="icon" aria-hidden="true"><use href="#out" /></svg
           ></a>
         </div>
-        <article class="feature" id="ducker" aria-labelledby="ducker-title">
-          <div>
+        <div class="pair">
+          <article id="memoraize" aria-labelledby="memoraize-title">
+            <p class="mono">spaced repetition</p>
+            <h3 id="memoraize-title">memoraize</h3>
+            <p>
+              I built Memoraize to study from my notes. AI drafts flashcards and
+              gives feedback on answers I write in my own words. I rate how
+              easily I recalled each answer, and FSRS uses that rating to
+              schedule the next review.
+            </p>
+            <figure class="flashcard">
+              <figcaption>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+                </svg>
+                Machine Learning
+              </figcaption>
+              <div class="question">
+                A model caught 80 of 100 actual fraud cases and raised 200
+                alerts. What was its recall? Which total did you divide by?
+              </div>
+              <details>
+                <summary>
+                  <span>Show answer</span>
+                  <span>Show question</span>
+                </summary>
+                <strong>80% recall.</strong> Divide the 80 cases caught by all
+                100 actual cases. Dividing by the 200 alerts gives 40%
+                precision.
+              </details>
+            </figure>
+            <a class="link" href="https://github.com/ubiratanfilho/memoraize"
+              >repository
+              <svg class="icon" aria-hidden="true"><use href="#out" /></svg>
+            </a>
+          </article>
+          <article id="ducker" aria-labelledby="ducker-title">
             <p class="mono">retrieval-augmented generation</p>
             <h3 id="ducker-title">ducker</h3>
             <p>
@@ -395,30 +430,30 @@
               turn a follow-up into a standalone question, then searches course
               materials with FAISS.
             </p>
+            <video
+              class="ducker-demo"
+              width="800"
+              height="864"
+              poster="assets/ducker-poster.webp"
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              aria-label="Ducker demo in Portuguese. A student sets a learning goal, asks about stocks and gets a lesson tailored to their answers."
+            >
+              <source src="assets/ducker-demo.webm" type="video/webm" />
+              <source src="assets/ducker-demo.mp4" type="video/mp4" />
+              <a href="assets/ducker-demo.mp4">Watch the Ducker demo</a>
+            </video>
             <a
               class="link"
               href="https://github.com/ubiratanfilho/ducker_financial_peer"
               >repository
               <svg class="icon" aria-hidden="true"><use href="#out" /></svg>
             </a>
-          </div>
-          <video
-            class="ducker-demo"
-            width="800"
-            height="864"
-            poster="assets/ducker-poster.webp"
-            autoplay
-            muted
-            loop
-            playsinline
-            controls
-            aria-label="Ducker demo in Portuguese. A student sets a learning goal, asks about stocks and gets a lesson tailored to their answers."
-          >
-            <source src="assets/ducker-demo.webm" type="video/webm" />
-            <source src="assets/ducker-demo.mp4" type="video/mp4" />
-            <a href="assets/ducker-demo.mp4">Watch the Ducker demo</a>
-          </video>
-        </article>
+          </article>
+        </div>
         <div class="pair">
           <article aria-labelledby="b3-title">
             <p class="mono">time series</p>

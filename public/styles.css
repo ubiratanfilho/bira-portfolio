@@ -434,27 +434,108 @@ article .link,
   margin-top: 16px;
 }
 
-.feature {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) min(49%, 512px);
-  align-items: center;
-  column-gap: 8%;
+@media (width > 960px) {
+  #work {
+    display: grid;
+    grid-template-rows: auto 1fr 1fr;
+    gap: clamp(42px, 4.2vw, 66px);
+  }
+  #work .section-head {
+    margin-bottom: 0;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto 1fr auto;
+    column-gap: 6.5%;
+  }
+  .pair article {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: 1 / -1;
+    align-items: start;
+  }
+  .ducker-demo,
+  .flashcard {
+    grid-row: 4 / 6;
+    align-self: stretch;
+  }
 }
-.ducker-demo {
-  display: block;
-  width: min(100%, 512px);
-  height: auto;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: #0e1117;
-}
-.feature h3 {
-  font-size: clamp(36px, 4vw, 52px);
-}
-.feature h3,
 .pair h3,
 .publication h3 {
   margin-top: 12px;
+}
+.ducker-demo,
+.flashcard {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.ducker-demo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.45;
+  object-fit: contain;
+  background: #0e1117;
+}
+.flashcard {
+  --pad: clamp(20px, 2.3vw, 32px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad) var(--pad) calc(var(--pad) + 48px);
+  background: #090f1b;
+  color: #f2f7ff;
+  font-size: clamp(21px, 1.85vw, 26px);
+  font-weight: 580;
+  letter-spacing: -0.035em;
+  line-height: 1.3;
+}
+.flashcard figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  letter-spacing: -0.01em;
+}
+.flashcard .icon {
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 9px;
+  color: #d5c2ff;
+  background: #302648;
+}
+.flashcard .question,
+.flashcard details[open] {
+  margin-block: auto;
+  padding-block: 24px;
+}
+.flashcard:has([open]) .question,
+.flashcard [open] summary span:first-child,
+.flashcard details:not([open]) summary span:last-child {
+  display: none;
+}
+.flashcard summary {
+  position: absolute;
+  inset: auto var(--pad) var(--pad);
+  display: grid;
+  place-items: center;
+  height: 48px;
+  cursor: pointer;
+  border-radius: 12px;
+  background: #83abff;
+  color: #071636;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.flashcard summary:hover {
+  background: #a1bfff;
+}
+.flashcard strong {
+  color: #83abff;
 }
 .shots {
   display: grid;
@@ -565,21 +646,6 @@ article .link,
 figcaption {
   font-size: 15px;
   color: var(--copy);
-}
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 6.5%;
-  margin-top: clamp(42px, 4.2vw, 66px);
-  border-top: 1px solid var(--line);
-  padding-top: clamp(42px, 4.2vw, 66px);
-}
-.pair article {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 6;
-  row-gap: 0;
-  align-items: start;
 }
 .example-content {
   margin-top: 18px;
@@ -769,16 +835,16 @@ figcaption {
     gap: 6%;
   }
 
-  .feature {
-    column-gap: 5%;
+  .pair + .pair,
+  .pair article + article {
+    margin-top: 42px;
   }
-  .pair {
-    grid-template-columns: 1fr;
-    gap: 42px;
+  .ducker-demo {
+    aspect-ratio: auto;
+    max-height: 480px;
   }
-  .pair article {
-    display: block;
-    grid-row: auto;
+  .flashcard {
+    min-height: 336px;
   }
   .shots {
     grid-template-columns: 1fr min(52%, 360px);
@@ -882,12 +948,6 @@ figcaption {
   }
   .roles h3 {
     font-size: 26px;
-  }
-  .feature {
-    display: block;
-  }
-  .ducker-demo {
-    margin: 22px auto 0;
   }
   .examples {
     gap: clamp(12px, 5vw, 24px);
